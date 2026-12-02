@@ -19,7 +19,7 @@ export function getAuthorizedUrl(state: string) : string {
         scope: "read:user",
         state,
     });
-    return 'https://github.com/login/oauth/authorize?${params}';
+    return `https://github.com/login/oauth/authorize?${params}`;
 }
 
 export async function getAccessToken(code: string): Promise<string | undefined> {
@@ -35,13 +35,14 @@ export async function getAccessToken(code: string): Promise<string | undefined> 
         }),
     });
     const data = await res.json();
+    
     return data.access_token;
 
 }
 export async function getUser(accessToken: string): Promise<GitHubUser>{
-    const res = await fetch("https:// api.github.com/user", {
+    const res = await fetch("https://api.github.com/user", {
         cache: "no-store",
-        headers: {Authorization: `Bearer ${accessToken}`},
+        headers: { Authorization: `Bearer ${accessToken}` },
 
     });
     return res.json();
