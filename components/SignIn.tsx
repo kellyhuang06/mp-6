@@ -3,11 +3,10 @@ export default function SignInLink() {
     <a
       href="/api/login"
       style={{
-        display: "inline-block",
         padding: "12px 24px",
-        background: "#222",
+        background: "#2bb3b1",
         color: "#fff",
-        borderRadius: 6,
+        borderRadius: 8,
         textDecoration: "none",
       }}
     >

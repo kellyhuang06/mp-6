@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import Card from "@/components/Card";
 import Profile from "@/components/Profile";
 import SignInLink from "@/components/SignIn";
 import { getAccessToken,getUser } from "@/lib/github";
@@ -20,10 +21,10 @@ export default async function Callback({
 
   if (!accessToken) {
     return (
-      <div style={{ textAlign: "center" }}>
-        <p style={{ marginBottom: 16 }}>Sign-in failed.</p>
-        <SignInLink />
-      </div>
+        <Card title="Sign-in failed">
+            <SignInLink />
+        </Card>
+     
     );
   }
   const user = await getUser(accessToken);

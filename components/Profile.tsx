@@ -1,28 +1,23 @@
+import Card from "@/components/Card";
 import type { GitHubUser } from "@/lib/github";
 
 export default function Profile({ user }: { user: GitHubUser }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 8,
-        padding: 32,
-        background: "#fff",
-        borderRadius: 8,
-      }}
-    >
-      <img
-        src={user.avatar_url}
-        alt=""
-        width={96}
-        height={96}
-        style={{ borderRadius: "50%" }}
-      />
-      <h1 style={{ fontSize: "1.5rem" }}>{user.name || user.login}</h1>
-      <p style={{ color: "#666" }}>@{user.login}</p>
-      {user.email && <p style={{ color: "#666" }}>{user.email}</p>}
-    </div>
+    <Card title="Your Information">
+      <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+        <img
+          src={user.avatar_url}
+          alt=""
+          width={96}
+          height={96}
+          style={{ borderRadius: "50%", border: "3px solid #2bb3b1" }}
+        />
+        <div>
+          <p style={{ fontWeight: "bold" }}>{user.name ?? "No name set"}</p>
+          <p>@{user.login}</p>
+          <p style={{ color: "#5b7f7e" }}>Signed in with: GitHub</p>
+        </div>
+      </div>
+    </Card>
   );
 }
